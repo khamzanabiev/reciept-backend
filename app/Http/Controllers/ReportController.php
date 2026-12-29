@@ -2,105 +2,62 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AccessService;
-use App\Services\ApiRecordStore;
-use App\Services\StatisticsService;
+use App\Services\Pos\Pos;
+use App\Services\Pos\PosDb;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Response;
 
 class ReportController extends Controller
 {
     public function __construct(
-        private readonly AccessService $access,
-        private readonly ApiRecordStore $records,
-        private readonly StatisticsService $statistics,
+        private readonly Pos $pos,
+        private readonly PosDb $db,
     ) {}
 
-    public function xReport(Request $request): JsonResponse
+    public function xReport(): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'reports');
-        $row = DB::table('api_shifts')->where('kind', 'general')->where('status', 'open')->latest('id')->first();
-        $shift = $row ? json_decode($row->data, true) : ['status' => 'open', 'cashMoves' => [], 'startCash' => 0];
-
-        return response()->json($this->shiftReport($shift, 'X'));
+        return $this->json($this->pos->xReport());
     }
 
-    public function generalReports(Request $request): JsonResponse
+    public function generalReports(): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'reports');
-        $rows = DB::table('api_shifts')->where('kind', 'general')->where('status', 'closed')->latest('id')->get();
-
-        return response()->json($rows->map(fn ($row) => $this->shiftReport(json_decode($row->data, true), 'general'))->values());
+        return $this->json($this->pos->reports('generalReports'));
     }
 
-    public function zReports(Request $request): JsonResponse
+    public function zReports(): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'reports');
-        $rows = DB::table('api_shifts')->where('kind', 'cash')->where('status', 'closed')->latest('id')->get();
-
-        return response()->json($rows->map(fn ($row) => $this->shiftReport(json_decode($row->data, true), 'Z'))->values());
+        return $this->json($this->pos->reports('zReports'));
     }
 
-    public function ownerShiftReport(Request $request, int $id): JsonResponse
+    public function ownerShiftReport(int $id): JsonResponse|Response
     {
-        if ($request->user()->role !== 'owner') {
-            return response()->json(['message' => 'Нет права'], 403);
-        }
-        $row = DB::table('api_shifts')->find($id);
-
-        return $row
-            ? response()->json($this->shiftReport(json_decode($row->data, true), 'general'))
-            : response()->json(['message' => 'Смена не найдена'], 404);
+        return $this->json($this->pos->ownerShiftReport($id));
     }
 
-    public function period(Request $request): JsonResponse
+    public function period(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'reports');
-
-        return response()->json($this->statistics->period());
+        return $this->json($this->pos->periodReport($request->query()));
     }
 
-    public function expenseCategories(Request $request): JsonResponse
+    public function expenseCategories(): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'expenses');
-
-        return response()->json(['Закупка', 'Хозтовары', 'Транспорт']);
+        return $this->json($this->db->meta()->expenseCategories ?? []);
     }
 
-    public function expenses(Request $request): JsonResponse
+    public function expenses(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'expenses');
         if ($request->isMethod('POST')) {
-            $data = $request->validate([
-                'category' => 'required|string',
-                'amount' => 'required|numeric',
-                'comment' => 'nullable|string',
-                'date' => 'required|string',
-            ]);
-            $data['id'] = $this->records->nextId('expenses');
-            $this->records->insert('expenses', $data);
-
-            return response()->json($data, 201);
+            return $this->json($this->pos->createExpense($this->body($request)), 201);
         }
 
-        return response()->json($this->records->all('expenses'));
+        return $this->json($this->pos->expenses($request->query()));
     }
 
-    public function destroyExpense(Request $request, int $id): JsonResponse
+    public function destroyExpense(int $id): Response
     {
-        $this->access->requireRight($request, 'expenses');
-        $this->records->delete('expenses', $id);
+        $this->pos->deleteExpense($id);
 
-        return response()->json(null);
-    }
-
-    /**
-     * @param  array<string, mixed>  $shift
-     * @return array<string, mixed>
-     */
-    public function shiftReport(array $shift, string $kind): array
-    {
-        return $this->statistics->shiftReport($shift, $kind);
+        return response()->noContent();
     }
 }

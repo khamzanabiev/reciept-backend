@@ -13,13 +13,14 @@ use App\Http\Controllers\ReferenceController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\WarehouseController;
+use App\Services\AccessService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth/pin', [AuthController::class, 'pin']);
 
 Route::middleware('auth:sanctum')->group(function (): void {
-    Route::get('/user', fn (Request $request) => $request->user());
+    Route::get('/user', fn (Request $request, AccessService $access) => $access->employee($request->user()));
 
     Route::get('/menu', [CatalogController::class, 'menu']);
     Route::get('/delete-reasons', [CatalogController::class, 'deleteReasons']);
@@ -42,7 +43,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/refs/employees', [ReferenceController::class, 'storeEmployee']);
     Route::patch('/refs/employees/{id}', [ReferenceController::class, 'updateEmployee'])->whereNumber('id');
     Route::get('/refs/roles', [ReferenceController::class, 'roles']);
-    Route::put('/refs/roles/{id}', [ReferenceController::class, 'updateRole']);
+    Route::put('/refs/roles/{id}', [ReferenceController::class, 'updateRole'])->whereIn('id', ['waiter', 'cashier', 'manager', 'owner', 'cook', 'courier', 'storekeeper']);
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::post('/orders', [OrderController::class, 'store']);
@@ -97,39 +98,38 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/notices', [NoticeController::class, 'index']);
     Route::post('/notices/{id}/read', [NoticeController::class, 'read'])->whereNumber('id');
 
-    Route::get('/warehouse/products', [WarehouseController::class, 'index'])->defaults('resource', 'products');
-    Route::post('/warehouse/products', [WarehouseController::class, 'store'])->defaults('resource', 'products');
-    Route::patch('/warehouse/products/{id}', [WarehouseController::class, 'update'])->defaults('resource', 'products')->whereNumber('id');
-    Route::get('/warehouse/warehouses', [WarehouseController::class, 'index'])->defaults('resource', 'warehouses');
-    Route::post('/warehouse/warehouses', [WarehouseController::class, 'store'])->defaults('resource', 'warehouses');
-    Route::get('/warehouse/suppliers', [WarehouseController::class, 'index'])->defaults('resource', 'suppliers');
-    Route::post('/warehouse/suppliers', [WarehouseController::class, 'store'])->defaults('resource', 'suppliers');
-    Route::get('/warehouse/recipes', [WarehouseController::class, 'recipe']);
-    Route::put('/warehouse/recipes/{dishId}', [WarehouseController::class, 'recipe'])->whereNumber('dishId');
+    Route::get('/warehouse/products', [WarehouseController::class, 'products']);
+    Route::post('/warehouse/products', [WarehouseController::class, 'storeProduct']);
+    Route::patch('/warehouse/products/{id}', [WarehouseController::class, 'updateProduct'])->whereNumber('id');
+    Route::get('/warehouse/warehouses', [WarehouseController::class, 'warehouses']);
+    Route::get('/warehouse/suppliers', [WarehouseController::class, 'suppliers']);
+    Route::post('/warehouse/suppliers', [WarehouseController::class, 'storeSupplier']);
+    Route::get('/warehouse/recipes', [WarehouseController::class, 'recipes']);
+    Route::put('/warehouse/recipes/{dishId}', [WarehouseController::class, 'saveRecipe'])->whereNumber('dishId');
     Route::get('/warehouse/docs', [WarehouseController::class, 'docs']);
-    Route::post('/warehouse/docs', [WarehouseController::class, 'docs']);
-    Route::get('/warehouse/docs/{id}', [WarehouseController::class, 'docs'])->whereNumber('id');
-    Route::put('/warehouse/docs/{id}', [WarehouseController::class, 'docs'])->whereNumber('id');
-    Route::delete('/warehouse/docs/{id}', [WarehouseController::class, 'docs'])->whereNumber('id');
+    Route::post('/warehouse/docs', [WarehouseController::class, 'storeDoc']);
+    Route::get('/warehouse/docs/{id}', [WarehouseController::class, 'doc'])->whereNumber('id');
+    Route::put('/warehouse/docs/{id}', [WarehouseController::class, 'updateDoc'])->whereNumber('id');
+    Route::delete('/warehouse/docs/{id}', [WarehouseController::class, 'destroyDoc'])->whereNumber('id');
     Route::post('/warehouse/docs/{id}/{action}', [WarehouseController::class, 'docAction'])->whereNumber('id')->whereIn('action', ['post', 'unpost']);
     Route::get('/warehouse/stock', [WarehouseController::class, 'stock']);
     Route::get('/warehouse/low-stock', [WarehouseController::class, 'lowStock']);
     Route::get('/warehouse/movement', [WarehouseController::class, 'movement']);
 
     Route::get('/delivery/zones', [DeliveryController::class, 'zones']);
-    Route::get('/delivery/couriers', [DeliveryController::class, 'resource'])->defaults('resource', 'couriers');
-    Route::get('/delivery/customers', [DeliveryController::class, 'resource'])->defaults('resource', 'customers');
-    Route::get('/delivery/customers/by-phone', [DeliveryController::class, 'resource'])->defaults('resource', 'customers');
-    Route::get('/delivery/customers/{id}/history', [DeliveryController::class, 'show'])->whereNumber('id');
+    Route::get('/delivery/couriers', [DeliveryController::class, 'couriers']);
+    Route::get('/delivery/customers', [DeliveryController::class, 'customers']);
+    Route::get('/delivery/customers/by-phone', [DeliveryController::class, 'customerByPhone']);
+    Route::get('/delivery/customers/{id}/history', [DeliveryController::class, 'customerHistory'])->whereNumber('id');
     Route::get('/delivery/cancel-reasons', [DeliveryController::class, 'cancelReasons']);
-    Route::get('/deliveries', [DeliveryController::class, 'resource'])->defaults('resource', 'deliveries');
-    Route::post('/deliveries', [DeliveryController::class, 'resource'])->defaults('resource', 'deliveries');
+    Route::get('/deliveries', [DeliveryController::class, 'index']);
+    Route::post('/deliveries', [DeliveryController::class, 'store']);
     Route::get('/deliveries/{id}', [DeliveryController::class, 'show'])->whereNumber('id');
     Route::patch('/deliveries/{id}', [DeliveryController::class, 'update'])->whereNumber('id');
-    Route::post('/deliveries/{id}/status', [DeliveryController::class, 'action'])->defaults('action', 'status')->whereNumber('id');
-    Route::post('/deliveries/{id}/courier', [DeliveryController::class, 'action'])->defaults('action', 'courier')->whereNumber('id');
-    Route::get('/courier/deliveries', [DeliveryController::class, 'courierDeliveries']);
-    Route::get('/courier/available', [DeliveryController::class, 'courierDeliveries']);
+    Route::post('/deliveries/{id}/status', [DeliveryController::class, 'status'])->whereNumber('id');
+    Route::post('/deliveries/{id}/courier', [DeliveryController::class, 'courier'])->whereNumber('id');
+    Route::get('/courier/deliveries', [DeliveryController::class, 'mine']);
+    Route::get('/courier/available', [DeliveryController::class, 'available']);
     Route::post('/courier/deliveries/{id}/take', [DeliveryController::class, 'take'])->whereNumber('id');
 
     Route::post('/receipts/print', [ReceiptController::class, 'print']);

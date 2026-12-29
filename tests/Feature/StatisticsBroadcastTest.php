@@ -33,7 +33,7 @@ class StatisticsBroadcastTest extends TestCase
         Event::assertNotDispatched(StatisticsUpdated::class);
     }
 
-    public function test_closed_shift_is_broadcast_once_with_its_report(): void
+    public function test_closed_shift_and_cash_shift_are_broadcast_once_with_their_reports(): void
     {
         Event::fake([StatisticsUpdated::class]);
         $ownerToken = $this->tokenFor('9999');
@@ -47,13 +47,14 @@ class StatisticsBroadcastTest extends TestCase
         $this->artisan('shifts:broadcast-closed')->assertSuccessful();
         $this->artisan('shifts:broadcast-closed')->assertSuccessful();
 
-        Event::assertDispatchedTimes(StatisticsUpdated::class, 1);
+        Event::assertDispatchedTimes(StatisticsUpdated::class, 2);
         Event::assertDispatched(StatisticsUpdated::class, function (StatisticsUpdated $event): bool {
             return $event->report['kind'] === 'general'
                 && $event->report['shift']['status'] === 'closed'
                 && $event->report['cashIn'] === 100.0;
         });
-        $this->assertNotNull(DB::table('api_shifts')->value('broadcasted_at'));
+        Event::assertDispatched(StatisticsUpdated::class, fn (StatisticsUpdated $event): bool => $event->report['kind'] === 'Z');
+        $this->assertSame(0, DB::table('api_shifts')->whereNull('broadcasted_at')->count());
     }
 
     public function test_event_broadcasts_report_on_statistics_channel(): void

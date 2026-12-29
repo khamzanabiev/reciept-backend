@@ -2,107 +2,89 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AccessService;
-use App\Services\ApiRecordStore;
+use App\Services\Pos\PosDelivery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class DeliveryController extends Controller
 {
-    public function __construct(
-        private readonly AccessService $access,
-        private readonly ApiRecordStore $records,
-    ) {}
+    public function __construct(private readonly PosDelivery $delivery) {}
 
-    public function zones(): JsonResponse
+    public function zones(): JsonResponse|Response
     {
-        return response()->json($this->records->all('deliveryZones'));
+        return $this->json($this->delivery->zones());
     }
 
-    public function cancelReasons(): JsonResponse
+    public function couriers(): JsonResponse|Response
     {
-        return response()->json($this->records->all('cancelReasons'));
+        return $this->json($this->delivery->couriers());
     }
 
-    public function resource(Request $request, string $resource): JsonResponse
+    public function customers(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'delivery.manage');
-        $kind = 'delivery_'.$resource;
-        if ($request->isMethod('GET')) {
-            return response()->json($this->records->all($kind));
-        }
-
-        $data = $request->all();
-        $data['id'] = $data['id'] ?? $this->records->nextId($kind);
-        $this->records->insert($kind, $data);
-
-        return response()->json($data, 201);
+        return $this->json($this->delivery->findCustomers((string) $request->query('search', '')));
     }
 
-    public function show(Request $request, int $id): JsonResponse
+    public function customerByPhone(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'delivery.manage');
-        $delivery = collect($this->records->all('deliveries'))->firstWhere('id', $id);
-
-        return $delivery
-            ? response()->json($delivery)
-            : response()->json(['message' => 'Доставка не найдена'], 404);
+        return $this->json($this->delivery->customerByPhoneView((string) $request->query('phone', '')));
     }
 
-    public function update(Request $request, int $id): JsonResponse
+    public function customerHistory(int $id): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'delivery.manage');
-        foreach ($this->records->all('deliveries') as $delivery) {
-            if ($delivery['id'] === $id) {
-                $found = array_merge($delivery, $request->all());
-                $found['id'] = $id;
-                $this->records->replace('deliveries', $found);
-
-                return response()->json($found);
-            }
-        }
-
-        return response()->json(['message' => 'Доставка не найдена'], 404);
+        return $this->json($this->delivery->customerHistory($id));
     }
 
-    public function action(Request $request, int $id, string $action): JsonResponse
+    public function cancelReasons(): JsonResponse|Response
     {
-        $this->access->requireAnyRight($request, ['delivery.manage', 'delivery.courier']);
-        $delivery = collect($this->records->all('deliveries'))->firstWhere('id', $id);
-        if (! $delivery) {
-            return response()->json(['message' => 'Доставка не найдена'], 404);
-        }
-
-        if ($action === 'status') {
-            $delivery['status'] = $request->input('status');
-        }
-        if ($action === 'courier') {
-            $delivery['courierId'] = (int) $request->input('courierId');
-        }
-        $this->records->replace('deliveries', $delivery);
-
-        return response()->json($delivery);
+        return $this->json($this->delivery->cancelReasons());
     }
 
-    public function courierDeliveries(Request $request): JsonResponse
+    public function index(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'delivery.courier');
-
-        return response()->json($this->records->all('deliveries'));
+        return $this->json($this->delivery->list($request->query()));
     }
 
-    public function take(Request $request, int $id): JsonResponse
+    public function store(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'delivery.courier');
-        $delivery = collect($this->records->all('deliveries'))->firstWhere('id', $id);
-        if (! $delivery) {
-            return response()->json(['message' => 'Доставка не найдена'], 404);
-        }
+        return $this->json($this->delivery->create($this->body($request)), 201);
+    }
 
-        $delivery['status'] = 'taken';
-        $delivery['courierId'] = $request->user()->id;
-        $this->records->replace('deliveries', $delivery);
+    public function show(int $id): JsonResponse|Response
+    {
+        return $this->json($this->delivery->show($id));
+    }
 
-        return response()->json($delivery);
+    public function update(Request $request, int $id): JsonResponse|Response
+    {
+        return $this->json($this->delivery->update($id, $this->body($request)));
+    }
+
+    public function status(Request $request, int $id): JsonResponse|Response
+    {
+        $data = $this->body($request);
+
+        return $this->json($this->delivery->setStatus($id, $data['status'] ?? null, $data['cancelReasonId'] ?? null));
+    }
+
+    public function courier(Request $request, int $id): JsonResponse|Response
+    {
+        return $this->json($this->delivery->assignCourier($id, $this->body($request)['courierId'] ?? null));
+    }
+
+    public function mine(): JsonResponse|Response
+    {
+        return $this->json($this->delivery->mine());
+    }
+
+    public function available(): JsonResponse|Response
+    {
+        return $this->json($this->delivery->available());
+    }
+
+    public function take(int $id): JsonResponse|Response
+    {
+        return $this->json($this->delivery->take($id));
     }
 }

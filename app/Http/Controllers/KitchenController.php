@@ -2,74 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AccessService;
-use App\Services\OrderStore;
+use App\Services\Pos\Pos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Response;
 
 class KitchenController extends Controller
 {
-    public function __construct(
-        private readonly AccessService $access,
-        private readonly OrderStore $orders,
-    ) {}
+    public function __construct(private readonly Pos $pos) {}
 
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'kitchen');
-        $tickets = [];
-        foreach (DB::table('api_orders')->get() as $row) {
-            $order = json_decode($row->data, true);
-            foreach ($order['lines'] ?? [] as $line) {
-                if (! $line['deleted']) {
-                    $line['orderId'] = $order['id'];
-                    $tickets[] = $line;
-                }
-            }
-        }
-
-        return response()->json($tickets);
+        return $this->json($this->pos->kitchenQueue($this->queryId($request, 'stationId')));
     }
 
-    public function updateLine(Request $request, int $lineId): JsonResponse
+    public function updateLine(Request $request, int $lineId): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'kitchen');
-        $state = (string) $request->input('state');
-
-        foreach (DB::table('api_orders')->get() as $row) {
-            $order = json_decode($row->data, true);
-            foreach ($order['lines'] as &$line) {
-                if ($line['id'] === $lineId) {
-                    $line['kitchenState'] = $state;
-                    $this->orders->save($row->id, $order);
-
-                    return response()->json($order);
-                }
-            }
-        }
-
-        return response()->json(['message' => 'Строка не найдена'], 404);
+        return $this->json($this->pos->setLineKitchenState($lineId, $this->body($request)['state'] ?? null));
     }
 
-    public function bump(Request $request, int $orderId, int $packageNo): JsonResponse
+    public function bump(Request $request, int $orderId, int $packageNo): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'kitchen');
-        $order = $this->orders->find($orderId);
-        foreach ($order['lines'] as &$line) {
-            if (($line['packageNo'] ?? 1) === $packageNo) {
-                $line['kitchenState'] = 'ready';
-            }
-        }
-        $this->orders->save($orderId, $order);
-
-        return response()->json($order);
+        return $this->json($this->pos->bumpTicket($orderId, $packageNo, $this->stationOf($request)));
     }
 
-    public function recall(Request $request): JsonResponse
+    public function recall(Request $request): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'kitchen');
+        return $this->json($this->pos->recallTicket($this->stationOf($request)));
+    }
 
-        return response()->json(['ok' => true, 'stationId' => $request->input('stationId')]);
+    private function stationOf(Request $request): ?int
+    {
+        $stationId = $this->body($request)['stationId'] ?? null;
+
+        return $stationId === null ? null : (int) $stationId;
     }
 }

@@ -2,23 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ApiRecordStore;
+use App\Services\Pos\Pos;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PrinterController extends Controller
 {
-    public function __construct(private readonly ApiRecordStore $records) {}
+    public function __construct(private readonly Pos $pos) {}
 
-    public function print(int $id): JsonResponse
+    public function print(Request $request, int $id): JsonResponse|Response
     {
-        $printer = collect($this->records->all('printers'))->firstWhere('id', $id);
-        if (! $printer || ! ($printer['active'] ?? true)) {
-            return response()->json(['message' => 'Принтер недоступен'], 503);
-        }
-
-        return response()->json([
-            'printerId' => $id,
-            'printerName' => $printer['name'] ?? 'Принтер',
-        ]);
+        return $this->json($this->pos->printDocument($id, $this->body($request)['document'] ?? null));
     }
 }

@@ -2,96 +2,77 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AccessService;
-use App\Services\ApiRecordStore;
+use App\Services\Pos\Pos;
+use App\Services\Pos\PosDb;
+use App\Services\Pos\PosRefs;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class CatalogController extends Controller
 {
     public function __construct(
-        private readonly ApiRecordStore $records,
-        private readonly AccessService $access,
+        private readonly PosDb $db,
+        private readonly Pos $pos,
+        private readonly PosRefs $refs,
     ) {}
 
-    public function menu(): JsonResponse
+    public function menu(): JsonResponse|Response
     {
-        $this->records->seed();
-
-        return response()->json([
-            'categories' => $this->records->all('categories'),
-            'dishes' => $this->records->all('dishes'),
-            'modifierGroups' => $this->records->all('modifierGroups'),
+        return $this->json([
+            'categories' => $this->db->all('categories'),
+            'dishes' => $this->db->all('dishes'),
+            'modifierGroups' => $this->db->all('modifierGroups'),
         ]);
     }
 
-    public function deleteReasons(): JsonResponse
+    public function deleteReasons(): JsonResponse|Response
     {
-        return response()->json($this->records->all('deleteReasons'));
+        return $this->json($this->db->all('deleteReasons'));
     }
 
-    public function payTypes(): JsonResponse
+    public function payTypes(): JsonResponse|Response
     {
-        return response()->json($this->records->all('payTypes'));
+        return $this->json($this->db->all('payTypes'));
     }
 
-    public function discounts(): JsonResponse
+    public function discounts(): JsonResponse|Response
     {
-        return response()->json($this->records->all('discounts'));
+        return $this->json($this->db->all('discounts'));
     }
 
-    public function markups(): JsonResponse
+    public function markups(): JsonResponse|Response
     {
-        return response()->json($this->records->all('markups'));
+        return $this->json($this->db->all('markups'));
     }
 
-    public function taxes(): JsonResponse
+    public function taxes(): JsonResponse|Response
     {
-        return response()->json($this->records->all('taxes'));
+        return $this->json($this->db->all('taxes'));
     }
 
-    public function printers(): JsonResponse
+    public function printers(): JsonResponse|Response
     {
-        return response()->json($this->records->all('printers'));
+        return $this->json($this->db->all('printers'));
     }
 
-    public function stations(): JsonResponse
+    public function stations(): JsonResponse|Response
     {
-        return response()->json($this->records->all('kitchenStations'));
+        return $this->json($this->refs->stations());
     }
 
-    public function halls(): JsonResponse
+    public function halls(): JsonResponse|Response
     {
-        return response()->json($this->records->all('halls'));
+        return $this->json($this->db->all('halls'));
     }
 
-    public function stoplist(): JsonResponse
+    public function stoplist(): JsonResponse|Response
     {
-        $result = array_map(fn (array $dish) => [
-            'dishId' => $dish['id'],
-            'name' => $dish['name'],
-            'categoryId' => $dish['categoryId'] ?? null,
-            'stop' => (bool) ($dish['stop'] ?? false),
-            'remaining' => $dish['remaining'] ?? null,
-        ], $this->records->all('dishes'));
-
-        return response()->json($result);
+        return $this->json($this->pos->stopList());
     }
 
-    public function updateStoplist(Request $request, int $dishId): JsonResponse
+    public function updateStoplist(Request $request, int $dishId): JsonResponse|Response
     {
-        $this->access->requireRight($request, 'stoplist.edit');
-
-        foreach ($this->records->all('dishes') as $dish) {
-            if ($dish['id'] === $dishId) {
-                $dish['stop'] = $request->boolean('stop');
-                $dish['remaining'] = $request->input('remaining');
-                $this->records->replace('dishes', $dish);
-
-                return response()->json($dish);
-            }
-        }
-
-        return response()->json(['message' => 'Блюдо не найдено'], 404);
+        return $this->json($this->pos->setStop($dishId, $this->body($request)));
     }
 }

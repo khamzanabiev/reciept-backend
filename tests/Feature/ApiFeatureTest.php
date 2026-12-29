@@ -53,9 +53,14 @@ class ApiFeatureTest extends TestCase
         $order->assertCreated()->assertJsonPath('tableId', 5);
 
         $orderId = $order->json('id');
-        $this->withToken($token)->postJson('/api/orders/'.$orderId.'/lines', [
-            'dishId' => 12,
+        $dish = collect($this->withToken($token)->getJson('/api/menu')->json('dishes'))
+            ->first(fn (array $dish): bool => empty($dish['variants']));
+        $expected = round($dish['price'] * 2 * 1.1, 2);
+        $line = $this->withToken($token)->postJson('/api/orders/'.$orderId.'/lines', [
+            'dishId' => $dish['id'],
             'qty' => 2,
-        ])->assertOk()->assertJsonPath('total', 700);
+        ])->assertOk();
+        $this->assertEqualsWithDelta($expected, $line->json('total'), 0.001);
+        $this->assertNull($line->json('lines.0.packageNo'));
     }
 }

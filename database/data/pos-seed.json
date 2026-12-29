@@ -1,0 +1,4549 @@
+{
+ "allRights": [
+  "order.create",
+  "order.any",
+  "line.delete",
+  "line.deletePrinted",
+  "precheck.print",
+  "precheck.cancel",
+  "pay",
+  "kitchen",
+  "reports",
+  "shift",
+  "shift.manage",
+  "discount.apply",
+  "order.split",
+  "order.move",
+  "expenses",
+  "warehouse.view",
+  "warehouse.edit",
+  "delivery.manage",
+  "delivery.courier",
+  "shift.closeGeneral",
+  "shift.closeCash",
+  "shift.closeWithOpen",
+  "markup.apply",
+  "refs.edit",
+  "stoplist.edit",
+  "order.void"
+ ],
+ "roles": [
+  {
+   "id": "waiter",
+   "name": "Официант",
+   "rights": [
+    "order.create",
+    "line.delete",
+    "precheck.print",
+    "order.split",
+    "order.move"
+   ]
+  },
+  {
+   "id": "cashier",
+   "name": "Кассир",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "precheck.print",
+    "pay",
+    "reports",
+    "shift",
+    "shift.manage",
+    "shift.closeCash",
+    "shift.closeGeneral",
+    "order.split",
+    "order.move",
+    "delivery.manage",
+    "stoplist.edit"
+   ]
+  },
+  {
+   "id": "owner",
+   "name": "Владелец",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "line.deletePrinted",
+    "precheck.print",
+    "precheck.cancel",
+    "pay",
+    "kitchen",
+    "reports",
+    "shift",
+    "shift.manage",
+    "discount.apply",
+    "order.split",
+    "order.move",
+    "expenses",
+    "warehouse.view",
+    "warehouse.edit",
+    "delivery.manage",
+    "delivery.courier",
+    "shift.closeGeneral",
+    "shift.closeCash",
+    "shift.closeWithOpen",
+    "markup.apply",
+    "refs.edit",
+    "stoplist.edit",
+    "order.void"
+   ]
+  },
+  {
+   "id": "manager",
+   "name": "Менеджер",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "line.deletePrinted",
+    "precheck.print",
+    "precheck.cancel",
+    "pay",
+    "kitchen",
+    "reports",
+    "shift",
+    "shift.manage",
+    "discount.apply",
+    "order.split",
+    "order.move",
+    "expenses",
+    "warehouse.view",
+    "warehouse.edit",
+    "delivery.manage",
+    "delivery.courier",
+    "shift.closeGeneral",
+    "shift.closeCash",
+    "shift.closeWithOpen",
+    "markup.apply",
+    "refs.edit",
+    "stoplist.edit",
+    "order.void"
+   ]
+  },
+  {
+   "id": "cook",
+   "name": "Повар",
+   "rights": [
+    "kitchen"
+   ]
+  },
+  {
+   "id": "courier",
+   "name": "Курьер",
+   "rights": [
+    "delivery.courier"
+   ]
+  },
+  {
+   "id": "storekeeper",
+   "name": "Кладовщик",
+   "rights": [
+    "warehouse.view",
+    "warehouse.edit"
+   ]
+  }
+ ],
+ "employees": [
+  {
+   "id": 1,
+   "name": "Анна",
+   "role": "waiter",
+   "pin": "1111",
+   "rights": [
+    "order.create",
+    "line.delete",
+    "precheck.print",
+    "order.split",
+    "order.move"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 2,
+   "name": "Тимур",
+   "role": "waiter",
+   "pin": "2222",
+   "rights": [
+    "order.create",
+    "line.delete",
+    "precheck.print",
+    "order.split",
+    "order.move"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 3,
+   "name": "Кассир",
+   "role": "cashier",
+   "pin": "3333",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "precheck.print",
+    "pay",
+    "reports",
+    "shift",
+    "shift.manage",
+    "shift.closeCash",
+    "shift.closeGeneral",
+    "order.split",
+    "order.move",
+    "delivery.manage",
+    "stoplist.edit"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 4,
+   "name": "Давид",
+   "role": "manager",
+   "pin": "9999",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "line.deletePrinted",
+    "precheck.print",
+    "precheck.cancel",
+    "pay",
+    "kitchen",
+    "reports",
+    "shift",
+    "shift.manage",
+    "discount.apply",
+    "order.split",
+    "order.move",
+    "expenses",
+    "warehouse.view",
+    "warehouse.edit",
+    "delivery.manage",
+    "delivery.courier",
+    "shift.closeGeneral",
+    "shift.closeCash",
+    "shift.closeWithOpen",
+    "markup.apply",
+    "refs.edit",
+    "stoplist.edit",
+    "order.void"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 12,
+   "name": "Владелец",
+   "role": "owner",
+   "pin": "1010",
+   "rights": [
+    "order.create",
+    "order.any",
+    "line.delete",
+    "line.deletePrinted",
+    "precheck.print",
+    "precheck.cancel",
+    "pay",
+    "kitchen",
+    "reports",
+    "shift",
+    "shift.manage",
+    "discount.apply",
+    "order.split",
+    "order.move",
+    "expenses",
+    "warehouse.view",
+    "warehouse.edit",
+    "delivery.manage",
+    "delivery.courier",
+    "shift.closeGeneral",
+    "shift.closeCash",
+    "shift.closeWithOpen",
+    "markup.apply",
+    "refs.edit",
+    "stoplist.edit",
+    "order.void"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 5,
+   "name": "Повар",
+   "role": "cook",
+   "pin": "5555",
+   "rights": [
+    "kitchen"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 6,
+   "name": "Кладовщик",
+   "role": "storekeeper",
+   "pin": "4444",
+   "rights": [
+    "warehouse.view",
+    "warehouse.edit"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 7,
+   "name": "Курьер Максим",
+   "role": "courier",
+   "pin": "7777",
+   "rights": [
+    "delivery.courier"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 8,
+   "name": "Курьер Олег",
+   "role": "courier",
+   "pin": "8888",
+   "rights": [
+    "delivery.courier"
+   ],
+   "active": true,
+   "stationId": null
+  },
+  {
+   "id": 9,
+   "name": "Повар холодного цеха",
+   "role": "cook",
+   "pin": "5556",
+   "rights": [
+    "kitchen"
+   ],
+   "active": true,
+   "stationId": 2
+  },
+  {
+   "id": 10,
+   "name": "Бармен",
+   "role": "cook",
+   "pin": "6666",
+   "rights": [
+    "kitchen"
+   ],
+   "active": true,
+   "stationId": 3
+  },
+  {
+   "id": 11,
+   "name": "Повар горячего цеха",
+   "role": "cook",
+   "pin": "5557",
+   "rights": [
+    "kitchen"
+   ],
+   "active": true,
+   "stationId": 1
+  }
+ ],
+ "kitchenStations": [
+  {
+   "id": 1,
+   "name": "Горячий цех"
+  },
+  {
+   "id": 2,
+   "name": "Холодный цех"
+  },
+  {
+   "id": 3,
+   "name": "Бар"
+  }
+ ],
+ "halls": [
+  {
+   "id": 1,
+   "name": "Основной",
+   "tables": [
+    {
+     "id": 1,
+     "hallId": 1,
+     "name": "1",
+     "x": 9,
+     "y": 12,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 2,
+     "hallId": 1,
+     "name": "2",
+     "x": 32,
+     "y": 12,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 3,
+     "hallId": 1,
+     "name": "3",
+     "x": 54,
+     "y": 12,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    },
+    {
+     "id": 4,
+     "hallId": 1,
+     "name": "4",
+     "x": 77,
+     "y": 12,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 5,
+     "hallId": 1,
+     "name": "5",
+     "x": 9,
+     "y": 41,
+     "w": 14,
+     "h": 18,
+     "seats": 6
+    },
+    {
+     "id": 6,
+     "hallId": 1,
+     "name": "6",
+     "x": 32,
+     "y": 41,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    },
+    {
+     "id": 7,
+     "hallId": 1,
+     "name": "7",
+     "x": 54,
+     "y": 41,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 8,
+     "hallId": 1,
+     "name": "8",
+     "x": 77,
+     "y": 41,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 9,
+     "hallId": 1,
+     "name": "9",
+     "x": 9,
+     "y": 71,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    },
+    {
+     "id": 10,
+     "hallId": 1,
+     "name": "10",
+     "x": 32,
+     "y": 71,
+     "w": 14,
+     "h": 18,
+     "seats": 6
+    },
+    {
+     "id": 11,
+     "hallId": 1,
+     "name": "11",
+     "x": 54,
+     "y": 71,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 12,
+     "hallId": 1,
+     "name": "12",
+     "x": 77,
+     "y": 71,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Терраса",
+   "tables": [
+    {
+     "id": 13,
+     "hallId": 2,
+     "name": "13",
+     "x": 9,
+     "y": 21,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 14,
+     "hallId": 2,
+     "name": "14",
+     "x": 32,
+     "y": 21,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 15,
+     "hallId": 2,
+     "name": "15",
+     "x": 54,
+     "y": 21,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    },
+    {
+     "id": 16,
+     "hallId": 2,
+     "name": "16",
+     "x": 77,
+     "y": 21,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 17,
+     "hallId": 2,
+     "name": "17",
+     "x": 9,
+     "y": 61,
+     "w": 14,
+     "h": 18,
+     "seats": 6
+    },
+    {
+     "id": 18,
+     "hallId": 2,
+     "name": "18",
+     "x": 32,
+     "y": 61,
+     "w": 14,
+     "h": 18,
+     "seats": 2
+    },
+    {
+     "id": 19,
+     "hallId": 2,
+     "name": "19",
+     "x": 54,
+     "y": 61,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    },
+    {
+     "id": 20,
+     "hallId": 2,
+     "name": "20",
+     "x": 77,
+     "y": 61,
+     "w": 14,
+     "h": 18,
+     "seats": 4
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": 1,
+   "name": "Салаты",
+   "parentId": null,
+   "color": "#5b7a6a",
+   "order": 1
+  },
+  {
+   "id": 2,
+   "name": "Первое",
+   "parentId": null,
+   "color": "#6b6f8f",
+   "order": 2
+  },
+  {
+   "id": 3,
+   "name": "Основные блюда",
+   "parentId": null,
+   "color": "#8a6d5a",
+   "order": 3
+  },
+  {
+   "id": 4,
+   "name": "Шашлык",
+   "parentId": null,
+   "color": "#7d5a5a",
+   "order": 4
+  },
+  {
+   "id": 5,
+   "name": "Стейки",
+   "parentId": null,
+   "color": "#6a5a7d",
+   "order": 5
+  },
+  {
+   "id": 6,
+   "name": "Рыбное",
+   "parentId": null,
+   "color": "#4f6f80",
+   "order": 6
+  },
+  {
+   "id": 7,
+   "name": "Паста",
+   "parentId": null,
+   "color": "#7a7a52",
+   "order": 7
+  },
+  {
+   "id": 8,
+   "name": "Пицца",
+   "parentId": null,
+   "color": "#80664d",
+   "order": 8
+  },
+  {
+   "id": 9,
+   "name": "Бургеры",
+   "parentId": null,
+   "color": "#6d5a6d",
+   "order": 9
+  },
+  {
+   "id": 10,
+   "name": "Сэндвичи",
+   "parentId": null,
+   "color": "#5a6d7d",
+   "order": 10
+  },
+  {
+   "id": 11,
+   "name": "Горячие хрустяшки",
+   "parentId": null,
+   "color": "#7d6a4f",
+   "order": 11
+  },
+  {
+   "id": 12,
+   "name": "Картофель",
+   "parentId": null,
+   "color": "#6f7d5a",
+   "order": 12
+  },
+  {
+   "id": 13,
+   "name": "Гарниры",
+   "parentId": null,
+   "color": "#5a7d70",
+   "order": 13
+  },
+  {
+   "id": 14,
+   "name": "Десерты",
+   "parentId": null,
+   "color": "#7d5a6f",
+   "order": 14
+  },
+  {
+   "id": 15,
+   "name": "Роллы",
+   "parentId": null,
+   "color": "#5a6a8a",
+   "order": 15
+  },
+  {
+   "id": 16,
+   "name": "Холодные напитки",
+   "parentId": null,
+   "color": "#4f7a8a",
+   "order": 16
+  },
+  {
+   "id": 17,
+   "name": "Чай",
+   "parentId": null,
+   "color": "#6a7d5a",
+   "order": 17
+  },
+  {
+   "id": 18,
+   "name": "Лимонады",
+   "parentId": null,
+   "color": "#7a6a8a",
+   "order": 18
+  },
+  {
+   "id": 19,
+   "name": "Кальяны",
+   "parentId": null,
+   "color": "#6a5a7a",
+   "order": 19
+  }
+ ],
+ "dishes": [
+  {
+   "id": 1,
+   "categoryId": 1,
+   "name": "Овощная нарезка",
+   "price": 18,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 2,
+   "categoryId": 1,
+   "name": "Цезарь с курицей",
+   "price": 21,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 3,
+   "categoryId": 1,
+   "name": "Оливье",
+   "price": 17,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 4,
+   "categoryId": 1,
+   "name": "Каприз",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-4.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 5,
+   "categoryId": 1,
+   "name": "Салат греческий",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-5.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 6,
+   "categoryId": 1,
+   "name": "Телятина с баклажаном",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-6.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 7,
+   "categoryId": 1,
+   "name": "Чипсоны с ананасом",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-7.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 8,
+   "categoryId": 1,
+   "name": "Тайский",
+   "price": 25,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-8.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 9,
+   "categoryId": 1,
+   "name": "Шакароб",
+   "price": 18,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-9.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 10,
+   "categoryId": 1,
+   "name": "Курица в кисло-сладком соусе",
+   "price": 18,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/salads-10.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 11,
+   "categoryId": 2,
+   "name": "Тыквенный крем-суп",
+   "price": 17,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-11.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 12,
+   "categoryId": 2,
+   "name": "Борщ со сметаной",
+   "price": 14,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-12.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 13,
+   "categoryId": 2,
+   "name": "Пельмешки",
+   "price": 15,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-13.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 14,
+   "categoryId": 2,
+   "name": "Куриный суп с лапшой",
+   "price": 14,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-14.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 15,
+   "categoryId": 2,
+   "name": "Суп чечевичный",
+   "price": 16,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-15.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 16,
+   "categoryId": 2,
+   "name": "Суп аргентинский",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-16.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 17,
+   "categoryId": 2,
+   "name": "Кукурузный крем-суп",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-17.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 18,
+   "categoryId": 2,
+   "name": "Сырный крем-суп",
+   "price": 21,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-18.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 19,
+   "categoryId": 2,
+   "name": "Суп с фрикадельками",
+   "price": 18,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-19.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 20,
+   "categoryId": 2,
+   "name": "Том ям с креветками",
+   "price": 70,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-20.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 21,
+   "categoryId": 2,
+   "name": "Грибной суп",
+   "price": 28,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-21.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 22,
+   "categoryId": 2,
+   "name": "Том ям с курицей",
+   "price": 50,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/soups-22.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 23,
+   "categoryId": 3,
+   "name": "Табака 1000 г",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-23.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 24,
+   "categoryId": 3,
+   "name": "Табака 500 г",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-23.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 25,
+   "categoryId": 3,
+   "name": "Мясо по-французски",
+   "price": 34,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-24.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 26,
+   "categoryId": 3,
+   "name": "Мясо по-самаркандски",
+   "price": 34,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-25.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 27,
+   "categoryId": 3,
+   "name": "Бефстроганов",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-26.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 28,
+   "categoryId": 3,
+   "name": "Мясо по-домашнему",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-27.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 29,
+   "categoryId": 3,
+   "name": "Курица карри",
+   "price": 32,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-28.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 30,
+   "categoryId": 3,
+   "name": "Куриная грудка",
+   "price": 28,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-29.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 31,
+   "categoryId": 3,
+   "name": "Ала-банбей",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-30.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 32,
+   "categoryId": 3,
+   "name": "Курица пикато",
+   "price": 39,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-31.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 33,
+   "categoryId": 3,
+   "name": "Лагман с говядиной",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-32.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 34,
+   "categoryId": 3,
+   "name": "Лагман с курицей",
+   "price": 36,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-33.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 35,
+   "categoryId": 3,
+   "name": "Филе миньон",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-34.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 36,
+   "categoryId": 3,
+   "name": "Чикен пармезан",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-35.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 37,
+   "categoryId": 3,
+   "name": "Стейк жареный",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-36.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0.5 кг",
+     "price": 38
+    },
+    {
+     "id": 2,
+     "name": "1 кг",
+     "price": 72
+    }
+   ],
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 38,
+   "categoryId": 3,
+   "name": "Чили чиз фрайз",
+   "price": 43,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-37.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 39,
+   "categoryId": 3,
+   "name": "Куриное ассорти",
+   "price": 60,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-38.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 40,
+   "categoryId": 3,
+   "name": "Крылышки в кисло-сладком соусе",
+   "price": 36,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-39.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 41,
+   "categoryId": 3,
+   "name": "Курица по-мексикански",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-40.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 42,
+   "categoryId": 3,
+   "name": "Котлеты по-киевски",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-41.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 43,
+   "categoryId": 3,
+   "name": "Шашлычки с телятиной",
+   "price": 34,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-42.webp",
+   "modifierGroupIds": [],
+   "byWeight": true,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 44,
+   "categoryId": 3,
+   "name": "Куриные шашлычки",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/main-43.webp",
+   "modifierGroupIds": [],
+   "byWeight": true,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 45,
+   "categoryId": 4,
+   "name": "Шашлык ассорти",
+   "price": 59,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/shashlik-44.webp",
+   "modifierGroupIds": [],
+   "byWeight": true,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 46,
+   "categoryId": 8,
+   "name": "Пицца мясная",
+   "price": 48,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-45.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 47,
+   "categoryId": 8,
+   "name": "Пицца от шефа",
+   "price": 64,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-46.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 48,
+   "categoryId": 8,
+   "name": "Четыре сыра",
+   "price": 54,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-47.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 49,
+   "categoryId": 8,
+   "name": "Пицца ассорти",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-48.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 50,
+   "categoryId": 8,
+   "name": "Пицца Маргарита",
+   "price": 34,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-49.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 51,
+   "categoryId": 8,
+   "name": "Пицца Набережная",
+   "price": 58,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-50.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 52,
+   "categoryId": 8,
+   "name": "Четыре сезона",
+   "price": 59,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-51.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 53,
+   "categoryId": 8,
+   "name": "Гавайская пицца",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-52.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 54,
+   "categoryId": 8,
+   "name": "Пепперони",
+   "price": 44,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-53.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 55,
+   "categoryId": 8,
+   "name": "Пицца куриная",
+   "price": 39,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-54.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 56,
+   "categoryId": 8,
+   "name": "BBQ чикен пицца",
+   "price": 43,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-55.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 57,
+   "categoryId": 8,
+   "name": "Филе стейк пицца",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-56.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 58,
+   "categoryId": 8,
+   "name": "Тако пицца",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pizza-57.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 59,
+   "categoryId": 9,
+   "name": "Чикен бургер",
+   "price": 35,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-58.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 60,
+   "categoryId": 9,
+   "name": "Двойной Тенчбургер",
+   "price": 39,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-59.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 61,
+   "categoryId": 9,
+   "name": "Гамбургер классик",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-60.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 62,
+   "categoryId": 9,
+   "name": "Чиз стейк",
+   "price": 42,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-61.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 63,
+   "categoryId": 9,
+   "name": "Куриный бургер",
+   "price": 12,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-62.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 64,
+   "categoryId": 9,
+   "name": "Барбекю бургер",
+   "price": 28,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/burgers-63.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 65,
+   "categoryId": 10,
+   "name": "Кесадилья с курицей",
+   "price": 24,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-64.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 66,
+   "categoryId": 10,
+   "name": "Сэндвич булочки",
+   "price": 36,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-65.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 67,
+   "categoryId": 10,
+   "name": "Фили чизстейк",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-66.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 68,
+   "categoryId": 10,
+   "name": "Бурито",
+   "price": 40,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-67.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 69,
+   "categoryId": 10,
+   "name": "Филадельфия",
+   "price": 22,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-68.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 70,
+   "categoryId": 10,
+   "name": "Клаб сэндвич",
+   "price": 17,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sandwiches-69.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 71,
+   "categoryId": 11,
+   "name": "Крылышки KFC",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/crunches-70.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 72,
+   "categoryId": 11,
+   "name": "Стрипсы",
+   "price": 24,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/crunches-71.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 73,
+   "categoryId": 11,
+   "name": "Наггетсы",
+   "price": 22,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/crunches-72.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 74,
+   "categoryId": 11,
+   "name": "Крылышки Баффало",
+   "price": 25,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/crunches-73.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 75,
+   "categoryId": 5,
+   "name": "Классический стейк",
+   "price": 45,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/steak-74.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0.5 кг",
+     "price": 45
+    },
+    {
+     "id": 2,
+     "name": "1 кг",
+     "price": 86
+    }
+   ],
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 76,
+   "categoryId": 5,
+   "name": "Тибон",
+   "price": 65,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/steak-75.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 77,
+   "categoryId": 5,
+   "name": "Миньон",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/steak-76.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 78,
+   "categoryId": 13,
+   "name": "Рис с овощами",
+   "price": 9,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sides-rice.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 79,
+   "categoryId": 13,
+   "name": "Пюре",
+   "price": 9,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sides-mash.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 80,
+   "categoryId": 13,
+   "name": "Картошка по-деревенски",
+   "price": 12,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sides-wedges.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 81,
+   "categoryId": 13,
+   "name": "Картошка фри",
+   "price": 10,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sides-77.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 82,
+   "categoryId": 13,
+   "name": "Овощи на гриле",
+   "price": 14,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/sides-grill.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 83,
+   "categoryId": 14,
+   "name": "Красный бархат",
+   "price": 24,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/desserts-78.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 84,
+   "categoryId": 14,
+   "name": "Сникерс",
+   "price": 24,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/desserts-79.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 85,
+   "categoryId": 14,
+   "name": "Чизкейк",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/desserts-80.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 86,
+   "categoryId": 14,
+   "name": "Малиновый бокал",
+   "price": 19,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/desserts-81.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 87,
+   "categoryId": 15,
+   "name": "Ролл Филадельфия",
+   "price": 63,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 88,
+   "categoryId": 15,
+   "name": "Ролл Эби темпура",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 89,
+   "categoryId": 15,
+   "name": "Ролл угорь с пюре из груши",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 90,
+   "categoryId": 15,
+   "name": "Ролл Америка",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 91,
+   "categoryId": 15,
+   "name": "Ролл Эби Калифорния",
+   "price": 68,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 92,
+   "categoryId": 15,
+   "name": "Ролл 4 сыра",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 93,
+   "categoryId": 15,
+   "name": "Ролл Филадельфия темпура",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 94,
+   "categoryId": 15,
+   "name": "Ролл Цезарь",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 95,
+   "categoryId": 15,
+   "name": "Ролл угорь жареный",
+   "price": 48,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 96,
+   "categoryId": 15,
+   "name": "Ролл лосось с угрём",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 97,
+   "categoryId": 15,
+   "name": "Ролл жареный с курицей",
+   "price": 38,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/rolls-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 99,
+   "categoryId": 16,
+   "name": "RC Cola",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/cola-glass.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 101,
+   "categoryId": 16,
+   "name": "Pepsi",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/pepsi.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 103,
+   "categoryId": 16,
+   "name": "Coca-Cola",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/cola.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 105,
+   "categoryId": 16,
+   "name": "Fanta",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/fanta.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 107,
+   "categoryId": 16,
+   "name": "Sprite",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/sprite.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 109,
+   "categoryId": 16,
+   "name": "Вода без газа",
+   "price": 5,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/water.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 5
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 8
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 111,
+   "categoryId": 16,
+   "name": "Минеральная вода",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/water-mineral.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "0,5 л",
+     "price": 6
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 10
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 112,
+   "categoryId": 16,
+   "name": "Добрый сок",
+   "price": 19,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/juice.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 113,
+   "categoryId": 16,
+   "name": "Borjomi",
+   "price": 18,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/water-mineral.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 114,
+   "categoryId": 16,
+   "name": "XL",
+   "price": 10,
+   "stop": false,
+   "station": "bar",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 115,
+   "categoryId": 16,
+   "name": "Adrenaline",
+   "price": 20,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/adrenaline.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 116,
+   "categoryId": 16,
+   "name": "Gorilla",
+   "price": 10,
+   "stop": false,
+   "station": "bar",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 117,
+   "categoryId": 17,
+   "name": "Лимон-имбирь",
+   "price": 18,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-lemon.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 118,
+   "categoryId": 17,
+   "name": "Мёд-имбирь",
+   "price": 18,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-lemon.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 119,
+   "categoryId": 17,
+   "name": "Чай с корицей",
+   "price": 14,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-black.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 120,
+   "categoryId": 17,
+   "name": "Чай с лимоном",
+   "price": 10,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-lemon.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 121,
+   "categoryId": 17,
+   "name": "Малиновый чай",
+   "price": 20,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-pot.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 122,
+   "categoryId": 17,
+   "name": "Фруктовый чай",
+   "price": 22,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-pot.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 123,
+   "categoryId": 17,
+   "name": "Ягодный чай",
+   "price": 20,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-pot.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 124,
+   "categoryId": 17,
+   "name": "Зелёный чай",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-pot.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 125,
+   "categoryId": 17,
+   "name": "Чёрный чай",
+   "price": 6,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/tea-black.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 126,
+   "categoryId": 18,
+   "name": "Малиновый лимонад",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-berry.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 22
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 128,
+   "categoryId": 18,
+   "name": "Клубничная карамель",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-berry.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 26
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 130,
+   "categoryId": 18,
+   "name": "Апельсиновый лимонад",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-orange.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 24
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 132,
+   "categoryId": 18,
+   "name": "Дюшес",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-pear.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 22
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 134,
+   "categoryId": 18,
+   "name": "Ягодный лимонад",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-berry.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 24
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 136,
+   "categoryId": 18,
+   "name": "Домашний лимонад",
+   "price": 11,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/lemonade-home.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "variants": [
+    {
+     "id": 1,
+     "name": "300 мл",
+     "price": 11
+    },
+    {
+     "id": 2,
+     "name": "1 л",
+     "price": 26
+    }
+   ],
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 138,
+   "categoryId": 14,
+   "name": "Торт Фантазия",
+   "price": 22,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/desserts-82.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 2,
+   "cookMinutes": 10,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 139,
+   "categoryId": 6,
+   "name": "Форель запечённая",
+   "price": 59,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/fish-83.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 140,
+   "categoryId": 6,
+   "name": "Форель жареная",
+   "price": 64,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/fish-83.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 141,
+   "categoryId": 12,
+   "name": "Растик фрайс",
+   "price": 26,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/potato-84.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 142,
+   "categoryId": 12,
+   "name": "Суприм",
+   "price": 29,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/potato-85.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 143,
+   "categoryId": 12,
+   "name": "Картофель барбекю",
+   "price": 27,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/potato-86.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 144,
+   "categoryId": 7,
+   "name": "Пенне арабьята",
+   "price": 44,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pasta-87.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 145,
+   "categoryId": 7,
+   "name": "Болоньезе",
+   "price": 32,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pasta-88.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 146,
+   "categoryId": 7,
+   "name": "Альфредо",
+   "price": 49,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pasta-89.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 147,
+   "categoryId": 7,
+   "name": "Карбонара",
+   "price": 34,
+   "stop": false,
+   "station": "kitchen",
+   "image": "/dishes/pasta-90.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 1,
+   "cookMinutes": 15,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 148,
+   "categoryId": 19,
+   "name": "Кальян классический",
+   "price": 90,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/hookah-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 149,
+   "categoryId": 19,
+   "name": "Кальян на грейпфруте",
+   "price": 120,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/hookah-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 150,
+   "categoryId": 19,
+   "name": "Кальян на ананасе",
+   "price": 150,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/hookah-2.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 151,
+   "categoryId": 19,
+   "name": "Кальян премиум",
+   "price": 130,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/hookah-1.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  },
+  {
+   "id": 152,
+   "categoryId": 19,
+   "name": "Замена чаши",
+   "price": 60,
+   "stop": false,
+   "station": "bar",
+   "image": "/dishes/hookah-3.webp",
+   "modifierGroupIds": [],
+   "byWeight": false,
+   "stationId": 3,
+   "cookMinutes": 3,
+   "active": true,
+   "remaining": null
+  }
+ ],
+ "modifierGroups": [
+  {
+   "id": 1,
+   "name": "Прожарка",
+   "min": 1,
+   "max": 1,
+   "modifiers": [
+    {
+     "id": 1,
+     "groupId": 1,
+     "name": "Rare",
+     "price": 0
+    },
+    {
+     "id": 2,
+     "groupId": 1,
+     "name": "Medium rare",
+     "price": 0
+    },
+    {
+     "id": 3,
+     "groupId": 1,
+     "name": "Medium",
+     "price": 0
+    },
+    {
+     "id": 4,
+     "groupId": 1,
+     "name": "Medium well",
+     "price": 0
+    },
+    {
+     "id": 5,
+     "groupId": 1,
+     "name": "Well done",
+     "price": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Соус",
+   "min": 0,
+   "max": 2,
+   "modifiers": [
+    {
+     "id": 6,
+     "groupId": 2,
+     "name": "Перечный",
+     "price": 150
+    },
+    {
+     "id": 7,
+     "groupId": 2,
+     "name": "Грибной",
+     "price": 150
+    },
+    {
+     "id": 8,
+     "groupId": 2,
+     "name": "Сырный",
+     "price": 120
+    },
+    {
+     "id": 9,
+     "groupId": 2,
+     "name": "Барбекю",
+     "price": 100
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "К шашлыку",
+   "min": 0,
+   "max": 1,
+   "modifiers": [
+    {
+     "id": 10,
+     "groupId": 3,
+     "name": "Лаваш",
+     "price": 0
+    },
+    {
+     "id": 11,
+     "groupId": 3,
+     "name": "Картофель фри",
+     "price": 200
+    },
+    {
+     "id": 12,
+     "groupId": 3,
+     "name": "Овощи гриль",
+     "price": 250
+    }
+   ]
+  }
+ ],
+ "deleteReasons": [
+  {
+   "id": 1,
+   "name": "Ошибка официанта",
+   "forPrinted": false,
+   "forUnprinted": true,
+   "forPrecheck": true
+  },
+  {
+   "id": 2,
+   "name": "Гость отказался",
+   "forPrinted": true,
+   "forUnprinted": true,
+   "forPrecheck": true
+  },
+  {
+   "id": 3,
+   "name": "Долго готовится",
+   "forPrinted": true,
+   "forUnprinted": false,
+   "forPrecheck": false
+  },
+  {
+   "id": 4,
+   "name": "Порча",
+   "forPrinted": true,
+   "forUnprinted": false,
+   "forPrecheck": false
+  }
+ ],
+ "payTypes": [
+  {
+   "id": 1,
+   "name": "Наличные",
+   "kind": "cash"
+  },
+  {
+   "id": 2,
+   "name": "Карта",
+   "kind": "card"
+  },
+  {
+   "id": 3,
+   "name": "Онлайн",
+   "kind": "online"
+  }
+ ],
+ "discounts": [
+  {
+   "id": 1,
+   "name": "Скидка 5%",
+   "kind": "percent",
+   "value": 5
+  },
+  {
+   "id": 2,
+   "name": "Скидка 10%",
+   "kind": "percent",
+   "value": 10
+  },
+  {
+   "id": 3,
+   "name": "Сотрудник 30%",
+   "kind": "percent",
+   "value": 30
+  },
+  {
+   "id": 4,
+   "name": "Комплимент 500",
+   "kind": "fixed",
+   "value": 500
+  }
+ ],
+ "markups": [
+  {
+   "id": 1,
+   "name": "Обслуживание 10%",
+   "kind": "percent",
+   "value": 10
+  },
+  {
+   "id": 2,
+   "name": "Банкет 15%",
+   "kind": "percent",
+   "value": 15
+  },
+  {
+   "id": 3,
+   "name": "Ночной тариф 5%",
+   "kind": "percent",
+   "value": 5
+  }
+ ],
+ "taxes": [
+  {
+   "id": 1,
+   "name": "НДС",
+   "rate": 10,
+   "included": false,
+   "active": true
+  }
+ ],
+ "printers": [
+  {
+   "id": 1,
+   "name": "Главная касса",
+   "address": "PRN-01",
+   "kind": "receipt",
+   "main": true,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "Бар",
+   "address": "PRN-02",
+   "kind": "receipt",
+   "main": false,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "Кухня",
+   "address": "PRN-03",
+   "kind": "kitchen",
+   "main": false,
+   "active": true
+  }
+ ],
+ "deliveryZones": [
+  {
+   "id": 1,
+   "name": "Центр",
+   "fee": 5,
+   "minOrder": 20
+  },
+  {
+   "id": 2,
+   "name": "Ближние районы",
+   "fee": 10,
+   "minOrder": 40
+  },
+  {
+   "id": 3,
+   "name": "Пригород",
+   "fee": 15,
+   "minOrder": 60
+  }
+ ],
+ "cancelReasons": [
+  {
+   "id": 1,
+   "name": "Гость отказался"
+  },
+  {
+   "id": 2,
+   "name": "Не дозвонились"
+  },
+  {
+   "id": 3,
+   "name": "Неверный адрес"
+  },
+  {
+   "id": 4,
+   "name": "Нет блюд в наличии"
+  },
+  {
+   "id": 5,
+   "name": "Дубль заказа"
+  }
+ ],
+ "warehouses": [
+  {
+   "id": 1,
+   "name": "Основной склад"
+  },
+  {
+   "id": 2,
+   "name": "Бар"
+  }
+ ],
+ "expenseCategories": [
+  "Продукты",
+  "Зарплата",
+  "Аренда",
+  "Коммунальные",
+  "Хозтовары",
+  "Ремонт",
+  "Прочее"
+ ],
+ "cashStation": "Касса 1",
+ "products": [
+  {
+   "id": 1,
+   "name": "Говяжья вырезка",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 5,
+   "cost": 70
+  },
+  {
+   "id": 2,
+   "name": "Говядина толстый край",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 5,
+   "cost": 55
+  },
+  {
+   "id": 3,
+   "name": "Телятина",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 4,
+   "cost": 45
+  },
+  {
+   "id": 4,
+   "name": "Куриное филе",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 6,
+   "cost": 22
+  },
+  {
+   "id": 5,
+   "name": "Баранина",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 4,
+   "cost": 50
+  },
+  {
+   "id": 6,
+   "name": "Куриные бёдра",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 4,
+   "cost": 18
+  },
+  {
+   "id": 7,
+   "name": "Картофель",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 20,
+   "cost": 2
+  },
+  {
+   "id": 8,
+   "name": "Помидоры",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 8,
+   "cost": 6
+  },
+  {
+   "id": 9,
+   "name": "Огурцы",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 6,
+   "cost": 5
+  },
+  {
+   "id": 10,
+   "name": "Перец болгарский",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 4,
+   "cost": 8
+  },
+  {
+   "id": 11,
+   "name": "Лук репчатый",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 10,
+   "cost": 1.5
+  },
+  {
+   "id": 12,
+   "name": "Салат романо",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 3,
+   "cost": 15
+  },
+  {
+   "id": 13,
+   "name": "Баклажан",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 3,
+   "cost": 6
+  },
+  {
+   "id": 14,
+   "name": "Свёкла",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 4,
+   "cost": 2
+  },
+  {
+   "id": 15,
+   "name": "Капуста",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 5,
+   "cost": 1.5
+  },
+  {
+   "id": 16,
+   "name": "Морковь",
+   "unit": "кг",
+   "category": "Овощи",
+   "minStock": 5,
+   "cost": 1.5
+  },
+  {
+   "id": 17,
+   "name": "Сыр пармезан",
+   "unit": "кг",
+   "category": "Молочное",
+   "minStock": 2,
+   "cost": 90
+  },
+  {
+   "id": 18,
+   "name": "Сыр фета",
+   "unit": "кг",
+   "category": "Молочное",
+   "minStock": 2,
+   "cost": 45
+  },
+  {
+   "id": 19,
+   "name": "Моцарелла",
+   "unit": "кг",
+   "category": "Молочное",
+   "minStock": 3,
+   "cost": 40
+  },
+  {
+   "id": 20,
+   "name": "Сметана",
+   "unit": "кг",
+   "category": "Молочное",
+   "minStock": 3,
+   "cost": 9
+  },
+  {
+   "id": 21,
+   "name": "Майонез",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 3,
+   "cost": 7
+  },
+  {
+   "id": 22,
+   "name": "Масло растительное",
+   "unit": "л",
+   "category": "Бакалея",
+   "minStock": 10,
+   "cost": 4
+  },
+  {
+   "id": 23,
+   "name": "Мука",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 15,
+   "cost": 1.2
+  },
+  {
+   "id": 24,
+   "name": "Сухарики",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 1,
+   "cost": 12
+  },
+  {
+   "id": 25,
+   "name": "Оливки",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 1,
+   "cost": 25
+  },
+  {
+   "id": 26,
+   "name": "Колбаса варёная",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 2,
+   "cost": 20
+  },
+  {
+   "id": 27,
+   "name": "Яйца",
+   "unit": "шт",
+   "category": "Молочное",
+   "minStock": 60,
+   "cost": 0.4
+  },
+  {
+   "id": 28,
+   "name": "Булочка для бургера",
+   "unit": "шт",
+   "category": "Хлеб",
+   "minStock": 30,
+   "cost": 0.8
+  },
+  {
+   "id": 29,
+   "name": "Лаваш",
+   "unit": "шт",
+   "category": "Хлеб",
+   "minStock": 20,
+   "cost": 0.5
+  },
+  {
+   "id": 30,
+   "name": "Чай чёрный",
+   "unit": "кг",
+   "category": "Чай",
+   "minStock": 1,
+   "cost": 40
+  },
+  {
+   "id": 31,
+   "name": "Чай зелёный",
+   "unit": "кг",
+   "category": "Чай",
+   "minStock": 1,
+   "cost": 45
+  },
+  {
+   "id": 32,
+   "name": "Лимон",
+   "unit": "кг",
+   "category": "Фрукты",
+   "minStock": 3,
+   "cost": 6
+  },
+  {
+   "id": 33,
+   "name": "Сахар",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 10,
+   "cost": 1.5
+  },
+  {
+   "id": 34,
+   "name": "Coca-Cola 0,5 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 24,
+   "cost": 1.2
+  },
+  {
+   "id": 35,
+   "name": "Coca-Cola 1 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 12,
+   "cost": 2
+  },
+  {
+   "id": 36,
+   "name": "Pepsi 0,5 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 24,
+   "cost": 1.1
+  },
+  {
+   "id": 37,
+   "name": "Pepsi 1 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 12,
+   "cost": 1.9
+  },
+  {
+   "id": 38,
+   "name": "Fanta 0,5 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 24,
+   "cost": 1.2
+  },
+  {
+   "id": 39,
+   "name": "Sprite 0,5 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 24,
+   "cost": 1.2
+  },
+  {
+   "id": 40,
+   "name": "Вода без газа 0,5 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 24,
+   "cost": 0.5
+  },
+  {
+   "id": 41,
+   "name": "Вода без газа 1 л",
+   "unit": "шт",
+   "category": "Напитки",
+   "minStock": 12,
+   "cost": 0.8
+  },
+  {
+   "id": 42,
+   "name": "Малина замороженная",
+   "unit": "кг",
+   "category": "Фрукты",
+   "minStock": 2,
+   "cost": 20
+  },
+  {
+   "id": 43,
+   "name": "Сливочный сыр",
+   "unit": "кг",
+   "category": "Молочное",
+   "minStock": 2,
+   "cost": 35
+  },
+  {
+   "id": 44,
+   "name": "Печенье",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 1,
+   "cost": 8
+  },
+  {
+   "id": 45,
+   "name": "Соус томатный",
+   "unit": "кг",
+   "category": "Бакалея",
+   "minStock": 3,
+   "cost": 5
+  },
+  {
+   "id": 46,
+   "name": "Фарш говяжий",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 4,
+   "cost": 35
+  },
+  {
+   "id": 47,
+   "name": "Пепперони",
+   "unit": "кг",
+   "category": "Мясо",
+   "minStock": 1,
+   "cost": 40
+  }
+ ],
+ "suppliers": [
+  {
+   "id": 1,
+   "name": "ООО «Мясной двор»",
+   "phone": "+992 90 100 20 30",
+   "inn": "010203040"
+  },
+  {
+   "id": 2,
+   "name": "ИП Каримов (овощи)",
+   "phone": "+992 93 555 11 22",
+   "inn": "020304050"
+  },
+  {
+   "id": 3,
+   "name": "ООО «Молочный край»",
+   "phone": "+992 91 700 80 90",
+   "inn": "030405060"
+  },
+  {
+   "id": 4,
+   "name": "«Напитки Опт»",
+   "phone": "+992 92 333 44 55",
+   "inn": "040506070"
+  }
+ ],
+ "recipes": [
+  {
+   "dishId": 1,
+   "items": [
+    {
+     "productId": 8,
+     "qty": 0.15
+    },
+    {
+     "productId": 9,
+     "qty": 0.15
+    },
+    {
+     "productId": 10,
+     "qty": 0.1
+    }
+   ]
+  },
+  {
+   "dishId": 2,
+   "items": [
+    {
+     "productId": 4,
+     "qty": 0.12
+    },
+    {
+     "productId": 12,
+     "qty": 0.1
+    },
+    {
+     "productId": 17,
+     "qty": 0.03
+    },
+    {
+     "productId": 24,
+     "qty": 0.03
+    },
+    {
+     "productId": 21,
+     "qty": 0.03
+    },
+    {
+     "productId": 27,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 3,
+   "items": [
+    {
+     "productId": 7,
+     "qty": 0.1
+    },
+    {
+     "productId": 26,
+     "qty": 0.08
+    },
+    {
+     "productId": 27,
+     "qty": 1
+    },
+    {
+     "productId": 9,
+     "qty": 0.05
+    },
+    {
+     "productId": 21,
+     "qty": 0.05
+    },
+    {
+     "productId": 16,
+     "qty": 0.03
+    }
+   ]
+  },
+  {
+   "dishId": 5,
+   "items": [
+    {
+     "productId": 8,
+     "qty": 0.1
+    },
+    {
+     "productId": 9,
+     "qty": 0.1
+    },
+    {
+     "productId": 10,
+     "qty": 0.07
+    },
+    {
+     "productId": 18,
+     "qty": 0.06
+    },
+    {
+     "productId": 25,
+     "qty": 0.03
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 12,
+   "items": [
+    {
+     "productId": 14,
+     "qty": 0.1
+    },
+    {
+     "productId": 15,
+     "qty": 0.08
+    },
+    {
+     "productId": 7,
+     "qty": 0.08
+    },
+    {
+     "productId": 16,
+     "qty": 0.03
+    },
+    {
+     "productId": 11,
+     "qty": 0.03
+    },
+    {
+     "productId": 2,
+     "qty": 0.1
+    },
+    {
+     "productId": 20,
+     "qty": 0.03
+    }
+   ]
+  },
+  {
+   "dishId": 30,
+   "items": [
+    {
+     "productId": 4,
+     "qty": 0.25
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 35,
+   "items": [
+    {
+     "productId": 1,
+     "qty": 0.25
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 37,
+   "items": [
+    {
+     "productId": 2,
+     "qty": 0.3
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 43,
+   "items": [
+    {
+     "productId": 3,
+     "qty": 0.25
+    },
+    {
+     "productId": 11,
+     "qty": 0.05
+    },
+    {
+     "productId": 29,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 44,
+   "items": [
+    {
+     "productId": 6,
+     "qty": 0.25
+    },
+    {
+     "productId": 11,
+     "qty": 0.05
+    },
+    {
+     "productId": 29,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 45,
+   "items": [
+    {
+     "productId": 3,
+     "qty": 0.15
+    },
+    {
+     "productId": 6,
+     "qty": 0.15
+    },
+    {
+     "productId": 5,
+     "qty": 0.15
+    },
+    {
+     "productId": 11,
+     "qty": 0.07
+    },
+    {
+     "productId": 29,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 46,
+   "items": [
+    {
+     "productId": 23,
+     "qty": 0.2
+    },
+    {
+     "productId": 19,
+     "qty": 0.12
+    },
+    {
+     "productId": 45,
+     "qty": 0.06
+    },
+    {
+     "productId": 46,
+     "qty": 0.08
+    },
+    {
+     "productId": 26,
+     "qty": 0.05
+    }
+   ]
+  },
+  {
+   "dishId": 50,
+   "items": [
+    {
+     "productId": 23,
+     "qty": 0.2
+    },
+    {
+     "productId": 19,
+     "qty": 0.15
+    },
+    {
+     "productId": 45,
+     "qty": 0.07
+    },
+    {
+     "productId": 8,
+     "qty": 0.05
+    }
+   ]
+  },
+  {
+   "dishId": 54,
+   "items": [
+    {
+     "productId": 23,
+     "qty": 0.2
+    },
+    {
+     "productId": 19,
+     "qty": 0.12
+    },
+    {
+     "productId": 45,
+     "qty": 0.06
+    },
+    {
+     "productId": 47,
+     "qty": 0.07
+    }
+   ]
+  },
+  {
+   "dishId": 61,
+   "items": [
+    {
+     "productId": 28,
+     "qty": 1
+    },
+    {
+     "productId": 46,
+     "qty": 0.15
+    },
+    {
+     "productId": 8,
+     "qty": 0.03
+    },
+    {
+     "productId": 12,
+     "qty": 0.02
+    },
+    {
+     "productId": 11,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 75,
+   "items": [
+    {
+     "productId": 2,
+     "qty": 0.35
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 76,
+   "items": [
+    {
+     "productId": 2,
+     "qty": 0.5
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 77,
+   "items": [
+    {
+     "productId": 1,
+     "qty": 0.3
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 79,
+   "items": [
+    {
+     "productId": 7,
+     "qty": 0.2
+    }
+   ]
+  },
+  {
+   "dishId": 80,
+   "items": [
+    {
+     "productId": 7,
+     "qty": 0.2
+    },
+    {
+     "productId": 22,
+     "qty": 0.03
+    }
+   ]
+  },
+  {
+   "dishId": 81,
+   "items": [
+    {
+     "productId": 7,
+     "qty": 0.2
+    },
+    {
+     "productId": 22,
+     "qty": 0.05
+    }
+   ]
+  },
+  {
+   "dishId": 82,
+   "items": [
+    {
+     "productId": 13,
+     "qty": 0.1
+    },
+    {
+     "productId": 10,
+     "qty": 0.08
+    },
+    {
+     "productId": 8,
+     "qty": 0.08
+    },
+    {
+     "productId": 22,
+     "qty": 0.02
+    }
+   ]
+  },
+  {
+   "dishId": 85,
+   "items": [
+    {
+     "productId": 43,
+     "qty": 0.1
+    },
+    {
+     "productId": 44,
+     "qty": 0.04
+    },
+    {
+     "productId": 27,
+     "qty": 1
+    },
+    {
+     "productId": 33,
+     "qty": 0.03
+    }
+   ]
+  },
+  {
+   "dishId": 86,
+   "items": [
+    {
+     "productId": 42,
+     "qty": 0.08
+    },
+    {
+     "productId": 43,
+     "qty": 0.05
+    }
+   ]
+  },
+  {
+   "dishId": 100,
+   "items": [
+    {
+     "productId": 37,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 101,
+   "items": [
+    {
+     "productId": 36,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 102,
+   "items": [
+    {
+     "productId": 35,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 103,
+   "items": [
+    {
+     "productId": 34,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 105,
+   "items": [
+    {
+     "productId": 38,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 107,
+   "items": [
+    {
+     "productId": 39,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 108,
+   "items": [
+    {
+     "productId": 41,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 109,
+   "items": [
+    {
+     "productId": 40,
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "dishId": 120,
+   "items": [
+    {
+     "productId": 30,
+     "qty": 0.005
+    },
+    {
+     "productId": 32,
+     "qty": 0.02
+    },
+    {
+     "productId": 33,
+     "qty": 0.01
+    }
+   ]
+  },
+  {
+   "dishId": 124,
+   "items": [
+    {
+     "productId": 31,
+     "qty": 0.005
+    },
+    {
+     "productId": 33,
+     "qty": 0.01
+    }
+   ]
+  },
+  {
+   "dishId": 125,
+   "items": [
+    {
+     "productId": 30,
+     "qty": 0.005
+    },
+    {
+     "productId": 33,
+     "qty": 0.01
+    }
+   ]
+  },
+  {
+   "dishId": 126,
+   "items": [
+    {
+     "productId": 42,
+     "qty": 0.04
+    },
+    {
+     "productId": 33,
+     "qty": 0.02
+    },
+    {
+     "productId": 32,
+     "qty": 0.01
+    }
+   ]
+  }
+ ],
+ "startStock": [
+  {
+   "productId": 1,
+   "qty": 12,
+   "price": 70,
+   "supplierId": 1
+  },
+  {
+   "productId": 2,
+   "qty": 15,
+   "price": 55,
+   "supplierId": 1
+  },
+  {
+   "productId": 3,
+   "qty": 10,
+   "price": 45,
+   "supplierId": 1
+  },
+  {
+   "productId": 4,
+   "qty": 14,
+   "price": 22,
+   "supplierId": 1
+  },
+  {
+   "productId": 5,
+   "qty": 8,
+   "price": 50,
+   "supplierId": 1
+  },
+  {
+   "productId": 6,
+   "qty": 10,
+   "price": 18,
+   "supplierId": 1
+  },
+  {
+   "productId": 7,
+   "qty": 60,
+   "price": 2,
+   "supplierId": 2
+  },
+  {
+   "productId": 8,
+   "qty": 18,
+   "price": 6,
+   "supplierId": 2
+  },
+  {
+   "productId": 9,
+   "qty": 14,
+   "price": 5,
+   "supplierId": 2
+  },
+  {
+   "productId": 10,
+   "qty": 9,
+   "price": 8,
+   "supplierId": 2
+  },
+  {
+   "productId": 11,
+   "qty": 25,
+   "price": 1.5,
+   "supplierId": 2
+  },
+  {
+   "productId": 12,
+   "qty": 5,
+   "price": 15,
+   "supplierId": 2
+  },
+  {
+   "productId": 13,
+   "qty": 6,
+   "price": 6,
+   "supplierId": 2
+  },
+  {
+   "productId": 14,
+   "qty": 10,
+   "price": 2,
+   "supplierId": 2
+  },
+  {
+   "productId": 15,
+   "qty": 12,
+   "price": 1.5,
+   "supplierId": 2
+  },
+  {
+   "productId": 16,
+   "qty": 12,
+   "price": 1.5,
+   "supplierId": 2
+  },
+  {
+   "productId": 17,
+   "qty": 1.5,
+   "price": 90,
+   "supplierId": 3
+  },
+  {
+   "productId": 18,
+   "qty": 4,
+   "price": 45,
+   "supplierId": 3
+  },
+  {
+   "productId": 19,
+   "qty": 1,
+   "price": 40,
+   "supplierId": 3
+  },
+  {
+   "productId": 20,
+   "qty": 6,
+   "price": 9,
+   "supplierId": 3
+  },
+  {
+   "productId": 21,
+   "qty": 6,
+   "price": 7,
+   "supplierId": 2
+  },
+  {
+   "productId": 22,
+   "qty": 25,
+   "price": 4,
+   "supplierId": 2
+  },
+  {
+   "productId": 23,
+   "qty": 40,
+   "price": 1.2,
+   "supplierId": 2
+  },
+  {
+   "productId": 24,
+   "qty": 2,
+   "price": 12,
+   "supplierId": 2
+  },
+  {
+   "productId": 25,
+   "qty": 2,
+   "price": 25,
+   "supplierId": 2
+  },
+  {
+   "productId": 26,
+   "qty": 5,
+   "price": 20,
+   "supplierId": 1
+  },
+  {
+   "productId": 27,
+   "qty": 150,
+   "price": 0.4,
+   "supplierId": 3
+  },
+  {
+   "productId": 28,
+   "qty": 60,
+   "price": 0.8,
+   "supplierId": 2
+  },
+  {
+   "productId": 29,
+   "qty": 50,
+   "price": 0.5,
+   "supplierId": 2
+  },
+  {
+   "productId": 30,
+   "qty": 2,
+   "price": 40,
+   "supplierId": 2
+  },
+  {
+   "productId": 31,
+   "qty": 2,
+   "price": 45,
+   "supplierId": 2
+  },
+  {
+   "productId": 32,
+   "qty": 5,
+   "price": 6,
+   "supplierId": 2
+  },
+  {
+   "productId": 33,
+   "qty": 25,
+   "price": 1.5,
+   "supplierId": 2
+  },
+  {
+   "productId": 34,
+   "qty": 72,
+   "price": 1.2,
+   "supplierId": 4
+  },
+  {
+   "productId": 35,
+   "qty": 36,
+   "price": 2,
+   "supplierId": 4
+  },
+  {
+   "productId": 36,
+   "qty": 48,
+   "price": 1.1,
+   "supplierId": 4
+  },
+  {
+   "productId": 37,
+   "qty": 24,
+   "price": 1.9,
+   "supplierId": 4
+  },
+  {
+   "productId": 38,
+   "qty": 48,
+   "price": 1.2,
+   "supplierId": 4
+  },
+  {
+   "productId": 39,
+   "qty": 20,
+   "price": 1.2,
+   "supplierId": 4
+  },
+  {
+   "productId": 40,
+   "qty": 96,
+   "price": 0.5,
+   "supplierId": 4
+  },
+  {
+   "productId": 41,
+   "qty": 48,
+   "price": 0.8,
+   "supplierId": 4
+  },
+  {
+   "productId": 42,
+   "qty": 4,
+   "price": 20,
+   "supplierId": 2
+  },
+  {
+   "productId": 43,
+   "qty": 4,
+   "price": 35,
+   "supplierId": 3
+  },
+  {
+   "productId": 44,
+   "qty": 3,
+   "price": 8,
+   "supplierId": 2
+  },
+  {
+   "productId": 45,
+   "qty": 8,
+   "price": 5,
+   "supplierId": 2
+  },
+  {
+   "productId": 46,
+   "qty": 9,
+   "price": 35,
+   "supplierId": 1
+  },
+  {
+   "productId": 47,
+   "qty": 2,
+   "price": 40,
+   "supplierId": 1
+  }
+ ]
+}
