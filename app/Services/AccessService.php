@@ -49,6 +49,13 @@ class AccessService
         };
     }
 
+    public function hasRight(User $user, string $right): bool
+    {
+        $rights = $user->rights ?? $this->rightsForRole($user->role);
+
+        return $user->role === 'owner' || in_array($right, $rights, true);
+    }
+
     public function requireRight(Request $request, string $right): void
     {
         $user = $request->user();
